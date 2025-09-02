@@ -2,10 +2,18 @@ version: '3.7'
 
 services:
   l4d4_host:
+    image: l4d4host
+    container_name: l4d4host
+    restart: always
     build:
       context: .
     ports:
       - "3050:3050"
-    restart: always
     volumes:
       - .:/app
+    networks:
+      - tunnel
+
+networks:
+  tunnel:
+    external: true
