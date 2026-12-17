@@ -11,9 +11,3 @@ services:
       - "3050:3050"
     volumes:
       - .:/app
-    networks:
-      - tunnel
-
-networks:
-  tunnel:
-    external: true
